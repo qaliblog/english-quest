@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fdfbf7">
+<title>English Quest | Simple Present &amp; Present Continuous</title>
+<style>
+:root{
+  --bg:#fdfbf7;--ink:#17233d;--muted:#5e6c88;--card:#ffffff;--line:#e8eaf6;
+  --pink:#ff5d8f;--pink-soft:#ffe3ec;
+  --orange:#ff9f43;--orange-soft:#fff1dc;
+  --yellow:#ffc93c;--yellow-soft:#fff8d6;
+  --green:#12b886;--green-soft:#d9f7ec;
+  --blue:#3b82f6;--blue-soft:#e3eeff;
+  --purple:#8b5cf6;--purple-soft:#efe8ff;
+  --shadow:0 10px 28px rgba(23,35,61,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--ink);direction:rtl;
+  font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.85;
+  background:
+    radial-gradient(circle at 6% -6%,#ffe3ee 0,transparent 36%),
+    radial-gradient(circle at 94% 0%,#e3f0ff 0,transparent 38%),
+    radial-gradient(circle at 50% 104%,#e5fbf1 0,transparent 44%),
+    var(--bg);
+  background-attachment:fixed;
+}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1120px,93%);margin-inline:auto}
+
+/* ============ direction system ============
+   .en / .ltr   : English  -> latin letters, left aligned, starts from left
+   .fa / .rtl   : Persian  -> right aligned, starts from right
+   Every block explicitly declares its own direction, never inherits blindly. */
+.en,.ltr{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"Segoe UI",Arial,Tahoma,sans-serif}
+.fa,.rtl{direction:rtl;unicode-bidi:isolate;text-align:right}
+.en{display:block;font-weight:700;color:#12203a}
+.fa{display:block;color:var(--muted)}
+.en-inline,.ltr-inline{display:inline-block;direction:ltr;unicode-bidi:isolate;text-align:left;font-weight:800;color:#12203a}
+.fa-inline,.rtl-inline{display:inline-block;direction:rtl;unicode-bidi:isolate;text-align:right;color:var(--muted)}
+.ltr-block{direction:ltr;unicode-bidi:isolate;text-align:left}
+.fa-part{display:inline-block;direction:rtl;unicode-bidi:isolate;color:var(--muted);font-weight:700}
+.sep{color:#cbd2e4;font-weight:400;margin:0 3px}
+
+/* ---------- header ---------- */
+header{padding:26px 0 8px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.logo{direction:ltr;unicode-bidi:isolate;text-align:left;font-weight:900;letter-spacing:.6px;font-size:1rem;background:linear-gradient(90deg,#ff5d8f,#ff9f43,#12b886);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;color:var(--muted);font-size:.83rem;box-shadow:0 3px 10px rgba(23,35,61,.05);direction:rtl;text-align:center}
+.hero{display:grid;grid-template-columns:1.45fr .55fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow);margin-bottom:22px}
+.hero-copy{direction:rtl;text-align:right}
+h1{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:clamp(1.7rem,4.6vw,3.2rem);line-height:1.22;margin:12px 0 10px;font-weight:900;color:var(--ink);letter-spacing:-.4px}
+h1 span{background:linear-gradient(90deg,#ff5d8f,#ff9f43);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{color:var(--muted);font-size:1rem;max-width:640px;margin:0;direction:rtl;text-align:right}
+.hero-art{background:linear-gradient(150deg,#fff6fb,#eef4ff 55%,#eafcf5);border:1px solid #e6e5f7;border-radius:24px;padding:20px;text-align:center;box-shadow:inset 0 0 0 1px #fff}
+.hero-art .clock{font-size:3.2rem;line-height:1.35}
+.hero-art strong{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;color:#12203a;font-size:1rem;margin-top:4px}
+.hero-art .muted{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;color:var(--muted);font-size:.85rem}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px;direction:ltr}
+.pill-row{direction:ltr;text-align:left;margin-bottom:4px}
+.chip{font-weight:900;font-size:.85rem;padding:2px 9px;border-radius:999px;direction:ltr}
+.chip-s{background:var(--orange-soft);color:#b45309}
+.chip-es{background:var(--pink-soft);color:#be123c}
+.chip-ies{background:var(--purple-soft);color:#6d28d9}
+.chip-ing{background:var(--green-soft);color:#067a5a}
+
+/* ---------- sticky top bar ---------- */
+.topbar{position:sticky;top:0;z-index:90;padding:0;background:rgba(253,251,247,.93);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(23,35,61,.07)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0;flex-wrap:wrap}
+.logo-btn{background-color:transparent;border:0;padding:0;cursor:pointer;font-family:inherit;line-height:1.5}
+.topbar .tabs{margin:0}
+.tab .ico{font-size:.95rem}
+
+/* ---------- landing ---------- */
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 14px}
+.action.big{padding:14px 26px;font-size:1.02rem;border-radius:16px}
+.fact-row{list-style:none;display:flex;gap:9px;flex-wrap:wrap;padding:0;margin:4px 0 0}
+.fact-row li{background:#f7f9ff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;gap:6px;align-items:baseline}
+.fact-row b{color:var(--pink);font-size:1.02rem}
+.fact-row span{font-size:.78rem;color:var(--muted)}
+.land-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.teaser{border-top:5px solid var(--yellow)}
+.teaser-q{direction:ltr;unicode-bidi:isolate;text-align:left;font-weight:800;font-size:1.06rem;line-height:1.6;
+  background:#f1f7ff;border:1px solid #dce8fb;border-left:5px solid var(--blue);border-radius:12px;
+  padding:12px 14px;margin:12px 0;font-family:"Segoe UI",Arial,sans-serif;color:#12203a}
+.teaser-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}
+.t-opt{background:#fff;border:2px solid #e3e8f6;border-radius:14px;padding:13px 14px;font-weight:800;font-size:1rem;
+  font-family:"Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate;text-align:left;color:#12203a;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.t-opt:hover:not(:disabled){transform:translateY(-2px);border-color:#b9cdf3;background:#f8fbff}
+.t-opt.ok{background:var(--green-soft);border-color:#0fa27b;color:#065f46}
+.t-opt.no{background:var(--pink-soft);border-color:#e11d48;color:#9f1239}
+.t-opt:disabled{cursor:default}
+.teaser-fb{direction:rtl;text-align:right;font-weight:700;font-size:.92rem;min-height:48px;margin:10px 0 0;line-height:1.9;color:#12203a}
+.mini-link{align-self:flex-start;background:var(--blue-soft);color:#1d4ed8;border-radius:12px;padding:9px 16px;
+  font-weight:900;font-size:.9rem;margin-top:8px}
+.mini-link[hidden]{display:none}
+.peek-row{display:flex;align-items:center;gap:11px;width:100%;text-align:right;
+  background:#fbfdff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:9px;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.peek-row:hover{transform:translateX(-3px);border-color:#c9dcfb;background:#f5f9ff}
+.peek-row .ic{font-size:1.15rem;line-height:1}
+.peek-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.peek-t{font-weight:900;font-size:.95rem;color:#12203a}
+.peek-d{font-size:.8rem;color:var(--muted);font-weight:500}
+.peek-arrow{color:var(--blue);font-weight:900}
+
+/* ---------- suffix colours ---------- */
+.hl-s,.hl-es,.hl-ies,.hl-ing,.hl-aux{font-weight:900;border-radius:5px;padding:0 3px;box-decoration-break:clone}
+.hl-s{background:var(--orange-soft);color:#b45309}
+.hl-es{background:var(--pink-soft);color:#be123c}
+.hl-ies{background:var(--purple-soft);color:#6d28d9}
+.hl-ing{background:var(--green-soft);color:#067a5a}
+.hl-aux{background:var(--blue-soft);color:#1d4ed8}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.tab{background:#fff;color:var(--muted);padding:10px 16px;border:1px solid var(--line);border-radius:14px;font-weight:700;font-size:.94rem;box-shadow:0 3px 10px rgba(23,35,61,.05);transition:transform .15s ease,color .15s ease,background .15s ease;direction:rtl}
+.tab:hover{transform:translateY(-2px);color:var(--ink);border-color:#d7dbf0}
+.tab.active{background:linear-gradient(120deg,#ff5d8f,#ff9f43);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(255,93,143,.28)}
+
+/* ---------- sections & cards ---------- */
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px;direction:rtl}
+.card.t-pink{border-top:5px solid var(--pink)}
+.card.t-blue{border-top:5px solid var(--blue)}
+.card.t-green{border-top:5px solid var(--green)}
+.card.t-orange{border-top:5px solid var(--orange)}
+.card.t-purple{border-top:5px solid var(--purple)}
+h2{margin:0 0 10px;font-size:1.35rem;line-height:1.5;direction:rtl;text-align:right}
+h2.ltr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;direction:ltr;unicode-bidi:isolate;text-align:left}
+h3{margin:14px 0 6px;font-size:1.02rem;color:#12203a;direction:rtl;text-align:right}
+h3.ltr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;direction:ltr;unicode-bidi:isolate;text-align:left}
+.muted{color:var(--muted)}
+.lead-line{margin:0 0 10px;font-size:.95rem;color:var(--muted);direction:rtl;text-align:right}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule{border:1px solid #fbe2ea;border-right:5px solid var(--pink);padding:9px 14px;background:#fff7fa;border-radius:12px;margin:10px 0;font-size:.97rem;direction:rtl}
+.rule.blue{border-color:#dce8fb;border-right-color:var(--blue);background:#f4f9ff}
+.rule.green{border-color:#c7f0e1;border-right-color:var(--green);background:#f1fdf8}
+.rule>b{display:block;direction:rtl;text-align:right;margin-bottom:3px;color:#3b4a68}
+.rule .en{margin:3px 0;font-size:1rem}
+
+/* ---------- example pairs ---------- */
+.pair{background:#ffffff;border:1px solid #e6edfb;border-radius:14px;padding:10px 14px 11px;margin:9px 0;direction:rtl;
+  box-shadow:0 2px 8px rgba(23,35,61,.03)}
+.pair .en{font-size:1rem;line-height:1.65;padding-left:9px;border-left:3px solid var(--blue)}
+.pair.p .en{border-left-color:var(--pink)}
+.pair .fa{font-size:.92rem;margin-top:5px;line-height:1.9;padding-right:9px}
+
+/* ---------- cue comparison ---------- */
+.cue-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.cue{border-radius:16px;padding:14px 16px;border:1px solid var(--line);direction:rtl}
+.cue.simple{background:#f5f9ff;border-color:#dce8fb}
+.cue.cont{background:#fff6fa;border-color:#fbe0ea}
+.cue h3{margin:0 0 8px;font-size:1rem}
+.cue ul{list-style:none;margin:0;padding:0}
+.cue li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:6px 0;border-bottom:1px dashed #e5e9f5;font-size:.94rem;direction:ltr}
+.cue li:last-child{border-bottom:0}
+.cue li .en-inline{font-weight:800;color:#12203a;font-size:.95rem;text-align:left}
+.cue li .fa-inline{color:var(--muted);font-size:.9rem;text-align:right;margin-left:auto}
+
+/* ---------- spelling ---------- */
+.spell{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.spell .box{border-radius:16px;padding:13px 15px;border:1px solid var(--line);direction:ltr;text-align:left}
+.spell .box h4{margin:0 0 6px;font-size:.95rem;color:#12203a;direction:ltr;unicode-bidi:isolate;text-align:left}
+.spell .box p{margin:4px 0;font-size:.95rem;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"Segoe UI",Arial,sans-serif}
+.b-ox{background:var(--orange-soft);border-color:#ffdfb0}
+.b-pk{background:var(--pink-soft);border-color:#ffc9d9}
+.b-pu{background:var(--purple-soft);border-color:#ded0ff}
+.b-gr{background:var(--green-soft);border-color:#b8efd9}
+.b-bl{background:var(--blue-soft);border-color:#c7ddff}
+
+.callout{background:#fffdf3;border:1px dashed #f5d98a;padding:14px 16px;border-radius:16px;margin:14px 0;font-size:.95rem;direction:rtl}
+.callout>b{color:#b45309}
+.callout p{margin:4px 0;direction:rtl;text-align:right}
+.ex-line{direction:ltr;unicode-bidi:isolate;text-align:left;display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:7px 0;background:#fff;border:1px solid #f3e3b7;border-radius:10px;padding:6px 12px}
+.ex-line .en-inline{font-size:.95rem}
+.ex-line.split{justify-content:space-between}
+.ex-line.split .fa-inline{font-size:.9rem}
+.ok-mark{color:#067a5a}
+.bad-mark{color:#be123c;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#ffb3c6}
+
+/* ---------- practice ---------- */
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.game-head>div{flex:1 1 240px;min-width:0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 13px;color:#12203a;font-weight:800;font-size:.9rem;box-shadow:0 3px 10px rgba(23,35,61,.05);direction:rtl;white-space:nowrap}
+.stat b{color:var(--pink)}
+.progress{height:9px;background:#eef0f9;border-radius:99px;overflow:hidden;margin:10px 0 14px;direction:ltr}
+.progress>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff9f43,#ff5d8f,#8b5cf6);transition:width .3s}
+.quiz-q{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:1.05rem;font-weight:800;color:#12203a;background:#f6f9ff;border:1px solid #e3ecfb;border-left:5px solid var(--blue);padding:15px 16px;border-radius:13px;margin:12px 0;line-height:1.6}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;direction:ltr}
+.opt{background:#fff;color:#12203a;border:2px solid #e3e8f6;border-radius:13px;padding:11px 14px;text-align:left;direction:ltr;unicode-bidi:isolate;font-weight:700;font-family:"Segoe UI",Arial,sans-serif;transition:border-color .15s ease,transform .15s ease,background .15s ease}
+.opt .key{display:inline-block;min-width:22px;font-weight:900;color:var(--blue);margin-right:6px}
+.opt:hover{border-color:#b9cdf3;transform:translateY(-2px);background:#f8fbff}
+.opt.correct{background:var(--green-soft);border-color:#0fa27b;color:#065f46}
+.opt.wrong{background:var(--pink-soft);border-color:#e11d48;color:#9f1239}
+.feedback{min-height:34px;margin-top:12px;font-weight:700;font-size:.95rem;direction:rtl;text-align:right;color:#12203a;line-height:1.9}
+.feedback b[dir]{font-family:"Segoe UI",Arial,sans-serif}
+.feedback .ok{color:#067a5a}
+.feedback .no{color:#be123c}
+.feedback .en-inline{color:#12203a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.action{background:linear-gradient(120deg,#ff5d8f,#ff9f43);color:#fff;padding:11px 20px;border-radius:13px;font-weight:900;font-size:.95rem;box-shadow:0 8px 20px rgba(255,120,120,.28);transition:transform .15s ease,filter .15s ease;direction:rtl}
+.action:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.05)}
+.action.secondary{background:#fff;color:#12203a;border:1px solid var(--line);box-shadow:0 3px 10px rgba(23,35,61,.06)}
+.action:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+
+/* ---------- game ---------- */
+.ghint{display:flex;flex-direction:column;gap:7px;margin:2px 0 6px;direction:ltr}
+.ghint .cue-chip{align-self:flex-start;direction:ltr;unicode-bidi:isolate;text-align:left;font-weight:900;font-size:.88rem;
+  color:#1d4ed8;background:var(--blue-soft);border-radius:999px;padding:3px 12px;font-family:"Segoe UI",Arial,sans-serif}
+.ghint .fa{font-size:.92rem;color:var(--muted);line-height:1.95;text-align:right}
+.ghint .fa b{color:#12203a}
+.small{font-size:.88rem}
+.label-line{direction:rtl;text-align:right;margin:4px 0 2px}
+.graph-wrap{position:relative;min-height:300px;overflow:hidden;border:1px solid #e6ecfb;border-radius:20px;
+  background:linear-gradient(180deg,#f7fbff,#fdf9ff 60%,#f2fdf8);padding:18px;margin:14px 0;direction:ltr}
+.dotted{position:absolute;top:70px;bottom:80px;left:50%;width:0;border-left:3px dashed #dbe6fa;transform:translateX(-1.5px);z-index:0}
+.graph-start,.graph-finish{position:relative;z-index:2;display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;
+  padding:9px 16px;border-radius:16px;font-weight:800;font-size:.95rem;direction:ltr}
+.graph-start{margin:0 auto 16px;flex-direction:column;background:#eef5ff;border:1px solid #c9dcfb;color:#1d4ed8}
+.graph-start span{font-size:.74rem;letter-spacing:1.4px;color:#3b82f6;direction:ltr}
+.graph-start b{font-size:.98rem;color:#12203a;direction:ltr;unicode-bidi:isolate;text-align:center;word-break:break-word;max-width:100%}
+.graph-finish{margin:16px auto 0;background:#e8fbf3;border:1px solid #b5ecd7;color:#067a5a}
+.cloud-options{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;min-height:110px;padding:10px 4px;direction:ltr}
+.cloud-option{position:relative;isolation:isolate;min-width:96px;min-height:68px;padding:15px 19px 11px;
+  color:#12203a;font-weight:900;font-size:1rem;border:2px solid #d6ecff;
+  background:linear-gradient(145deg,#ffffff,#e9f6ff);border-radius:45% 48% 43% 50% / 55% 58% 42% 45%;
+  box-shadow:0 7px 0 #c6d9ec,0 12px 22px rgba(23,35,61,.14);
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease;direction:ltr;unicode-bidi:isolate;
+  font-family:"Segoe UI",Arial,sans-serif;animation:float 3.6s ease-in-out infinite}
+.cloud-option:hover{transform:translateY(-8px) scale(1.06) rotate(-2deg);filter:brightness(1.04);box-shadow:0 11px 0 #c6d9ec,0 17px 26px rgba(23,35,61,.18)}
+.cloud-option:active{transform:translateY(2px) scale(.98)}
+.cloud-option.nope{background:linear-gradient(145deg,#ffe9f0,#ffd3e0);border-color:#ffb8cf}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.answerline{direction:ltr;unicode-bidi:isolate;text-align:left;min-height:52px;border:2px dashed #c8d9f5;border-radius:13px;padding:10px 13px;margin:8px 0 12px;font-weight:700;color:#12203a;background:#fbfdff;line-height:1.7;word-break:break-word;font-family:"Segoe UI",Arial,sans-serif}
+.answerline .fa{color:var(--muted);font-weight:700;font-family:Tahoma,sans-serif;line-height:2}
+
+/* ---------- vocabulary ---------- */
+.topic{margin-bottom:20px}
+.topic-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;
+  padding:9px 15px;border-radius:14px;margin-bottom:10px;font-weight:900;font-size:1rem;direction:ltr}
+.topic-head .tp-en{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"Segoe UI",Arial,sans-serif}
+.topic-head .tp-fa{direction:rtl;unicode-bidi:isolate;text-align:right;font-weight:700;font-size:.9rem;font-family:Tahoma,sans-serif;margin-left:auto}
+.tp-personality .topic-head{background:linear-gradient(90deg,var(--pink-soft),#fff);color:#9d174d;border:1px solid #fbd3e1}
+.tp-travel .topic-head{background:linear-gradient(90deg,var(--blue-soft),#fff);color:#1d4ed8;border:1px solid #cddffb}
+.tp-festival .topic-head{background:linear-gradient(90deg,var(--orange-soft),#fff);color:#b45309;border:1px solid #ffe0b5}
+.tp-other .topic-head{background:linear-gradient(90deg,var(--green-soft),#fff);color:#067a5a;border:1px solid #c7f0e1}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 12px;display:flex;flex-direction:column;gap:1px;box-shadow:0 3px 10px rgba(23,35,61,.04);direction:ltr}
+.wcard b{font-size:.97rem;font-weight:800;color:#12203a;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"Segoe UI",Arial,sans-serif}
+.wcard .fa{font-size:.86rem;line-height:1.7;direction:rtl;text-align:right;font-family:Tahoma,sans-serif}
+.tp-personality .wcard{border-top:3px solid var(--pink)}
+.tp-travel .wcard{border-top:3px solid var(--blue)}
+.tp-festival .wcard{border-top:3px solid var(--orange)}
+.tp-other .wcard{border-top:3px solid var(--green)}
+.mini-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fbfdff;direction:ltr}
+.mini h4{margin:0 0 6px;font-size:.94rem;color:#12203a;direction:ltr;unicode-bidi:isolate;text-align:left}
+.mini p{margin:3px 0;font-size:.9rem;direction:ltr;unicode-bidi:isolate;text-align:left;color:#33415e;font-weight:600;font-family:"Segoe UI",Arial,sans-serif}
+
+footer{text-align:center;color:#7a88a6;padding:22px 0 38px;font-size:.9rem;direction:rtl}
+footer .credit{direction:ltr;unicode-bidi:isolate;text-align:center;color:#12203a}
+footer strong{color:#12203a}
+
+/* ---------- responsive ---------- */
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding:19px;border-radius:22px}
+  .hero-art{order:-1}
+  .grid2,.cue-grid{grid-template-columns:1fr}
+  .card{padding:17px;border-radius:18px}
+  .wrap{width:94%}
+  header{padding-top:18px}
+  .lead{font-size:.95rem}
+}
+@media(max-width:560px){
+  body{line-height:1.8}
+  h1{font-size:1.62rem}
+  h2{font-size:1.16rem}
+  .topbar-inner{padding:7px 0;gap:8px}
+  .logo{font-size:.86rem}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0;width:100%}
+  .tab{padding:7px 3px;font-size:.76rem;text-align:center;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .tab .ico{font-size:.85rem}
+  .cta-row .action,.cta-row .action.big{flex:1 1 40%;padding:12px 14px;font-size:.95rem}
+  .land-grid{grid-template-columns:1fr;gap:14px}
+  .teaser-opts{grid-template-columns:1fr 1fr;gap:8px}
+  .t-opt{padding:11px 10px;font-size:.94rem}
+  .teaser-q{font-size:.99rem}
+  .fact-row li{padding:5px 10px}
+  .options{grid-template-columns:1fr}
+  .wcards{grid-template-columns:1fr 1fr;gap:8px}
+  .wcard{padding:8px 10px}
+  .wcard b{font-size:.9rem}
+  .wcard .fa{font-size:.79rem}
+  .quiz-q{font-size:.97rem;padding:13px}
+  .cloud-option{min-width:76px;min-height:58px;padding:11px 13px 9px;font-size:.9rem;box-shadow:0 5px 0 #c6d9ec,0 9px 16px rgba(23,35,61,.12)}
+  .cloud-options{gap:10px}
+  .graph-wrap{padding:13px;min-height:290px}
+  .stat{font-size:.83rem;padding:5px 10px}
+  .action{flex:1 1 auto;padding:11px 14px;font-size:.9rem;text-align:center}
+  .pair{padding:9px 11px}
+  .pair .en{font-size:.94rem}
+  .pair .fa{font-size:.88rem}
+  /* bilingual headings stack: English line left, Persian line right */
+  h2.ltr,h3.ltr{flex-direction:column;align-items:flex-start;gap:0}
+  h2.ltr>.fa-part,h3.ltr>.fa-part{display:block;align-self:stretch;text-align:right;margin-top:3px;font-size:.95em;line-height:1.7}
+  h2.ltr>.sep,h3.ltr>.sep{display:none}
+  .ghint .fa{font-size:.88rem}
+  footer{font-size:.84rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <button class="logo logo-btn" type="button" data-go="home" title="صفحه‌ی شروع">✦ ENGLISH QUEST</button>
+    <nav class="tabs" aria-label="منوی درس">
+      <button class="tab" type="button" data-tab="lesson"><span class="ico">📘</span> درس</button>
+      <button class="tab" type="button" data-tab="practice"><span class="ico">✍️</span> تمرین</button>
+      <button class="tab" type="button" data-tab="game"><span class="ico">🎮</span> بازی</button>
+      <button class="tab" type="button" data-tab="vocab"><span class="ico">📚</span> واژگان</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="pill-row"><span class="chip chip-es" style="font-size:.78rem;letter-spacing:1px;display:inline-block">GRAMMAR MISSION 01</span></div>
+        <h1>Present Tenses:<br><span>Now or Usually?</span></h1>
+        <p class="lead">یک درس کوتاه و یک بازی قشنگ: اول یک حدس بزن، بعد درس را بخوان و آخرش ساختن جمله را در بازی تمرین کن. واژه‌های درس هم از شخصیت، سفر و جشن‌ها آمده‌اند.</p>
+        <div class="cta-row">
+          <button class="action big" type="button" data-go="lesson">شروع 🚀</button>
+          <button class="action secondary big" type="button" data-go="game">🎮 یک دست بازی</button>
+        </div>
+        <ul class="fact-row">
+          <li><b>4</b><span>بخش</span></li>
+          <li><b>73</b><span>واژه</span></li>
+          <li><b>10</b><span>سؤال</span></li>
+          <li><b>6</b><span>مرحله بازی</span></li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div class="clock">⏰ 🌤️</div>
+        <strong>Every day vs. Right now</strong>
+        <span class="muted">Simple Present / Present Continuous</span>
+        <div class="chips"><span class="chip chip-s">s</span><span class="chip chip-es">es</span><span class="chip chip-ies">ies</span><span class="chip chip-ing">ing</span></div>
+      </div>
+    </div>
+
+    <div class="land-grid">
+      <div class="card teaser">
+        <h2 class="ltr">Warm-up <span class="sep">·</span> <span class="fa-part">قبل از درس، یک حدس بزن</span></h2>
+        <p class="teaser-q">Sara ____ her grandmother every Friday.</p>
+        <div class="teaser-opts">
+          <button class="t-opt" type="button" data-ok="1">visits</button>
+          <button class="t-opt" type="button" data-ok="0">is visiting</button>
+        </div>
+        <p class="teaser-fb" id="teaserFb">یکی را انتخاب کن و ببین درست حدس زدی یا نه.</p>
+        <button class="mini-link" type="button" id="teaserGo" data-go="lesson" hidden>درس را ببین ←</button>
+      </div>
+
+      <div class="card peek">
+        <h2 class="ltr">What's inside? <span class="sep">·</span> <span class="fa-part">داخلش چه خبر است؟</span></h2>
+        <button class="peek-row" type="button" data-go="lesson"><span class="ic">📘</span><span class="peek-body"><span class="peek-t">درس</span><span class="peek-d">حال ساده و حال استمراری با مثال</span></span><span class="peek-arrow">←</span></button>
+        <button class="peek-row" type="button" data-go="practice"><span class="ic">✍️</span><span class="peek-body"><span class="peek-t">تمرین سریع</span><span class="peek-d">۱۰ سؤال چهارگزینه‌ای با امتیاز</span></span><span class="peek-arrow">←</span></button>
+        <button class="peek-row" type="button" data-go="game"><span class="ic">🎮</span><span class="peek-body"><span class="peek-t">بازی مأموریت</span><span class="peek-d">جمله را کلمه‌به‌کلمه بساز و امتیاز بگیر</span></span><span class="peek-arrow">←</span></button>
+        <button class="peek-row" type="button" data-go="vocab"><span class="ic">📚</span><span class="peek-body"><span class="peek-t">واژگان</span><span class="peek-d">شخصیت، سفر، جشن‌ها و بیشتر</span></span><span class="peek-arrow">←</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="lesson" class="section">
+    <div class="grid2">
+      <article class="card t-blue">
+        <h2 class="ltr">1) Simple Present <span class="sep">·</span> <span class="fa-part">حال ساده</span></h2>
+        <p class="lead-line">برای عادت‌ها، برنامه‌های همیشگی، واقعیت‌ها و کارهایی که مرتب انجام می‌دهیم.</p>
+        <div class="rule blue"><b>ساختار مثبت</b>
+          <span class="en">I / You / We / They + verb</span>
+          <span class="en">He / She / It + verb<span class="hl-s">s</span> / <span class="hl-es">es</span> / <span class="hl-ies">ies</span></span>
+        </div>
+        <div class="rule"><b>منفی و پرسشی</b>
+          <span class="en"><span class="hl-aux">do</span> not (don't) + verb</span>
+          <span class="en"><span class="hl-aux">does</span> not (doesn't) + verb</span>
+          <span class="en"><span class="hl-aux">Do</span> / <span class="hl-aux">Does</span> + subject + verb?</span>
+        </div>
+        <h3 class="ltr">Examples <span class="sep">·</span> <span class="fa-part">مثال‌ها</span></h3>
+        <div class="pair">
+          <p class="en">Sara is very kind and she always help<span class="hl-s">s</span> her friends.</p>
+          <p class="fa">سارا خیلی مهربان است و همیشه به دوستانش کمک می‌کند.</p>
+        </div>
+        <div class="pair">
+          <p class="en">Reza decorat<span class="hl-es">es</span> the house with flowers before the festival.</p>
+          <p class="fa">رضا قبل از جشن، خانه را با گل تزیین می‌کند.</p>
+        </div>
+        <div class="pair">
+          <p class="en">We celebrat<span class="hl-es">e</span> the New Year with our family every spring.</p>
+          <p class="fa">ما هر بهار سال نو را با خانواده جشن می‌گیریم.</p>
+        </div>
+        <div class="pair">
+          <p class="en">Tourists visit the ancient palace every day.</p>
+          <p class="fa">گردشگران هر روز از کاخ باستانی بازدید می‌کنند.</p>
+        </div>
+        <div class="pair">
+          <p class="en"><span class="hl-aux">Does</span> your sister take a trip to the mountains every summer?</p>
+          <p class="fa">آیا خواهرت هر تابستان به کوهستان سفر می‌کند؟</p>
+        </div>
+        <div class="pair">
+          <p class="en">He <span class="hl-aux">doesn't</span> watch TV on school nights.</p>
+          <p class="fa">او شب‌های مدرسه تلویزیون تماشا نمی‌کند.</p>
+        </div>
+      </article>
+
+      <article class="card t-pink">
+        <h2 class="ltr">2) Present Continuous <span class="sep">·</span> <span class="fa-part">حال استمراری</span></h2>
+        <p class="lead-line">برای کاری که همین حالا یا در یک بازه‌ی موقت در حال انجام است.</p>
+        <div class="rule"><b>ساختار مثبت</b>
+          <span class="en"><span class="hl-aux">am</span> / <span class="hl-aux">is</span> / <span class="hl-aux">are</span> + verb<span class="hl-ing">ing</span></span>
+        </div>
+        <div class="rule blue"><b>منفی و پرسشی</b>
+          <span class="en"><span class="hl-aux">am not</span> / <span class="hl-aux">isn't</span> / <span class="hl-aux">aren't</span> + verb<span class="hl-ing">ing</span></span>
+          <span class="en"><span class="hl-aux">Am</span> / <span class="hl-aux">Is</span> / <span class="hl-aux">Are</span> + subject + verb<span class="hl-ing">ing</span>?</span>
+        </div>
+        <h3 class="ltr">Examples <span class="sep">·</span> <span class="fa-part">مثال‌ها</span></h3>
+        <div class="pair p">
+          <p class="en">Look! The children <span class="hl-aux">are</span> decorat<span class="hl-ing">ing</span> the hall for the wedding.</p>
+          <p class="fa">نگاه کن! بچه‌ها برای عروسی سالن را تزیین می‌کنند.</p>
+        </div>
+        <div class="pair p">
+          <p class="en">My father <span class="hl-aux">is</span> pack<span class="hl-ing">ing</span> the luggage right now.</p>
+          <p class="fa">پدرم همین الان چمدان‌ها را می‌بندد.</p>
+        </div>
+        <div class="pair p">
+          <p class="en">We <span class="hl-aux">are</span> visit<span class="hl-ing">ing</span> a historic museum at the moment.</p>
+          <p class="fa">ما در حال حاضر از یک موزه‌ی تاریخی بازدید می‌کنیم.</p>
+        </div>
+        <div class="pair p">
+          <p class="en">The guests <span class="hl-aux">are</span> sing<span class="hl-ing">ing</span> and celebrating in the yard.</p>
+          <p class="fa">مهمان‌ها در حیاط آواز می‌خوانند و جشن می‌گیرند.</p>
+        </div>
+        <div class="pair p">
+          <p class="en"><span class="hl-aux">Is</span> she tak<span class="hl-ing">ing</span> photos of the fireworks?</p>
+          <p class="fa">آیا او دارد از آتش‌بازی عکس می‌گیرد؟</p>
+        </div>
+        <div class="pair p">
+          <p class="en">They <span class="hl-aux">aren't</span> listen<span class="hl-ing">ing</span> to the news.</p>
+          <p class="fa">آن‌ها به اخبار گوش نمی‌دهند.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="card t-purple">
+      <h2 class="ltr">3) Which one? <span class="sep">·</span> <span class="fa-part">کدام را انتخاب کنم؟</span></h2>
+      <p class="lead-line">به «نشانه‌ی زمان» در جمله نگاه کن؛ بیشتر وقت‌ها جواب همان‌جاست.</p>
+      <div class="cue-grid">
+        <div class="cue simple">
+          <h3 class="ltr"><span style="background:var(--blue-soft);color:#1d4ed8;border-radius:6px;padding:0 6px">Simple Present</span> <span class="sep">·</span> <span class="fa-part">عادت</span></h3>
+          <ul>
+            <li><span class="en-inline">every day / every Friday</span><span class="fa-inline">هر روز / هر جمعه</span></li>
+            <li><span class="en-inline">usually</span><span class="fa-inline">معمولاً</span></li>
+            <li><span class="en-inline">always</span><span class="fa-inline">همیشه</span></li>
+            <li><span class="en-inline">often / sometimes</span><span class="fa-inline">اغلب / گاهی</span></li>
+            <li><span class="en-inline">never</span><span class="fa-inline">هرگز</span></li>
+          </ul>
+        </div>
+        <div class="cue cont">
+          <h3 class="ltr"><span class="hl-ing">Present Continuous</span> <span class="sep">·</span> <span class="fa-part">همین الان</span></h3>
+          <ul>
+            <li><span class="en-inline">now / right now</span><span class="fa-inline">اکنون / همین الان</span></li>
+            <li><span class="en-inline">at the moment</span><span class="fa-inline">در حال حاضر</span></li>
+            <li><span class="en-inline">Look! / Listen!</span><span class="fa-inline">نگاه کن! / گوش کن!</span></li>
+            <li><span class="en-inline">today / this week</span><span class="fa-inline">امروز / این هفته</span></li>
+            <li><span class="en-inline">these days</span><span class="fa-inline">این روزها</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><b>یادت باشه!</b> بعد از <span class="en-inline">does / doesn't</span> فعل ساده می‌آید، نه با <span class="en-inline">s</span>.</p>
+        <div class="ex-line"><span class="en-inline ok-mark">✔ Does he play?</span><span class="en-inline bad-mark">✘ Does he plays?</span></div>
+        <p>در حال استمراری فعل <span class="en-inline">be</span> را هم فراموش نکن.</p>
+        <div class="ex-line"><span class="en-inline ok-mark">✔ She <span class="hl-aux">is</span> stud<span class="hl-ing">ing</span>.</span><span class="en-inline bad-mark">✘ She studying.</span></div>
+      </div>
+    </div>
+
+    <div class="card t-green">
+      <h2 class="ltr">4) Spelling <span class="sep">·</span> <span class="fa-part">قواعد املایی پسوندها</span></h2>
+      <p class="lead-line">رنگ هر پسوند را به یاد بسپار: <span class="hl-s">s</span> نارنجی، <span class="hl-es">es</span> صورتی، <span class="hl-ies">ies</span> بنفش و <span class="hl-ing">ing</span> سبز.</p>
+      <div class="spell">
+        <div class="box b-ox">
+          <h4>+ <span class="hl-s">s</span> — most verbs</h4>
+          <p>help → help<span class="hl-s">s</span></p>
+          <p>visit → visit<span class="hl-s">s</span></p>
+          <p>travel → travel<span class="hl-s">s</span></p>
+        </div>
+        <div class="box b-pk">
+          <h4>+ <span class="hl-es">es</span> — after ch, sh, ss, x, o</h4>
+          <p>watch → watch<span class="hl-es">es</span></p>
+          <p>finish → finish<span class="hl-es">es</span></p>
+          <p>go → go<span class="hl-es">es</span></p>
+        </div>
+        <div class="box b-pu">
+          <h4>y → <span class="hl-ies">ies</span> — consonant + y</h4>
+          <p>study → stud<span class="hl-ies">ies</span></p>
+          <p>carry → carr<span class="hl-ies">ies</span></p>
+          <p>fly → fl<span class="hl-ies">ies</span></p>
+        </div>
+        <div class="box b-gr">
+          <h4>+ <span class="hl-ing">ing</span> — simple</h4>
+          <p>read → read<span class="hl-ing">ing</span></p>
+          <p>visit → visit<span class="hl-ing">ing</span></p>
+          <p>pack → pack<span class="hl-ing">ing</span></p>
+        </div>
+        <div class="box b-gr">
+          <h4>drop e + <span class="hl-ing">ing</span></h4>
+          <p>take → tak<span class="hl-ing">ing</span></p>
+          <p>invite → invit<span class="hl-ing">ing</span></p>
+          <p>celebrate → celebrat<span class="hl-ing">ing</span></p>
+        </div>
+        <div class="box b-bl">
+          <h4>double letter + <span class="hl-ing">ing</span></h4>
+          <p>run → run<span class="hl-ing">ning</span></p>
+          <p>swim → swim<span class="hl-ing">ming</span></p>
+          <p>sit → sit<span class="hl-ing">ting</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" class="section">
+    <div class="card t-orange">
+      <h2 class="ltr">✍️ Quick Practice <span class="sep">|</span> <span class="fa-part">تمرین سریع</span></h2>
+      <p class="lead-line">گزینه‌ی درست را انتخاب کن. برای هر پاسخ درست ۱۰ امتیاز می‌گیری.</p>
+      <div class="game-head">
+        <div>
+          <span class="stat">امتیاز: <b id="pScore">0</b></span>
+          <span class="stat">سؤال: <b id="pCount">1</b> / <b id="pTotal">10</b></span>
+        </div>
+      </div>
+      <div class="progress"><div id="pBar"></div></div>
+      <div id="practiceArea"></div>
+      <div class="feedback" id="pFeedback" aria-live="polite"></div>
+      <div class="actions">
+        <button class="action" id="pNext" disabled>سؤال بعدی ←</button>
+        <button class="action secondary" id="pReset">شروع دوباره</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="section">
+    <div class="card t-orange">
+      <div class="game-head">
+        <div>
+          <h2 class="ltr">🎮 Grammar Quest <span class="sep">·</span> <span class="fa-part">مسیر ساخت جمله</span></h2>
+          <p class="lead-line">کلمه‌ی بعدی جمله را انتخاب کن. گزینه‌ها مثل ابرهای شناور روی مسیر هستند!</p>
+        </div>
+        <span class="stat">⭐ امتیاز: <b id="gScore">0</b></span>
+      </div>
+      <div class="callout">
+        <p><b>راهنما:</b> به نشانه‌ی زمان دقت کن.</p>
+        <div class="ex-line split"><span class="en-inline">every morning</span><span class="fa-inline">← حال ساده</span></div>
+        <div class="ex-line split"><span class="en-inline">now</span><span class="fa-inline">← حال استمراری</span></div>
+      </div>
+      <div class="small muted label-line" id="gLevel">مرحله 1 از 6</div>
+      <div class="quiz-q" id="gPrompt">Choose the next word →</div>
+      <div class="ghint" id="gHint"></div>
+      <div class="graph-wrap">
+        <div class="dotted" aria-hidden="true"></div>
+        <div class="graph-start"><span>🚩 START</span><b id="graphBuilt">—</b></div>
+        <div class="cloud-options" id="wordBank"></div>
+        <div class="graph-finish">🏁 FINISH</div>
+      </div>
+      <div class="small muted label-line">جمله‌ی ساخته‌شده:</div>
+      <div class="answerline" id="answerLine" aria-live="polite"></div>
+      <div class="feedback" id="gFeedback"></div>
+      <div class="actions">
+        <button class="action secondary" id="gUndo">↶ برگشت یک کلمه</button>
+        <button class="action secondary" id="gClear">شروع از اول</button>
+        <button class="action" id="gNext" disabled>مرحله بعد ←</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="vocab" class="section">
+    <div class="card t-blue">
+      <h2 class="ltr">📚 Vocabulary <span class="sep">|</span> <span class="fa-part">واژگان کاربردی پایه نهم</span></h2>
+      <p class="lead-line">سه موضوع اصلی Lesson 1 تا Lesson 3 کتاب Prospect 3 پررنگ‌تر تمرین شده‌اند؛ واژه‌ی English را کمی بلند بخوان و معنی را کنار آن ببین.</p>
+
+      <div class="topic tp-personality">
+        <div class="topic-head"><span class="tp-en">💛 Personality</span><span class="tp-fa">شخصیت و اخلاق</span></div>
+        <div class="wcards">
+          <div class="wcard"><b>kind</b><span class="fa">مهربان</span></div>
+          <div class="wcard"><b>friendly</b><span class="fa">دوستانه</span></div>
+          <div class="wcard"><b>patient</b><span class="fa">صبور</span></div>
+          <div class="wcard"><b>careful</b><span class="fa">دقیق / مراقب</span></div>
+          <div class="wcard"><b>polite</b><span class="fa">مؤدب</span></div>
+          <div class="wcard"><b>honest</b><span class="fa">صادق</span></div>
+          <div class="wcard"><b>brave</b><span class="fa">شجاع</span></div>
+          <div class="wcard"><b>funny</b><span class="fa">بامزه</span></div>
+          <div class="wcard"><b>quiet</b><span class="fa">ساکت</span></div>
+          <div class="wcard"><b>hardworking</b><span class="fa">سخت‌کوش</span></div>
+          <div class="wcard"><b>generous</b><span class="fa">بخشنده</span></div>
+          <div class="wcard"><b>helpful</b><span class="fa">یاری‌کننده</span></div>
+          <div class="wcard"><b>shy</b><span class="fa">خجالتی</span></div>
+          <div class="wcard"><b>calm</b><span class="fa">آرام</span></div>
+          <div class="wcard"><b>serious</b><span class="fa">جدی</span></div>
+          <div class="wcard"><b>clever</b><span class="fa">باهوش</span></div>
+          <div class="wcard"><b>talkative</b><span class="fa">پرحرف</span></div>
+          <div class="wcard"><b>selfish</b><span class="fa">خودخواه</span></div>
+          <div class="wcard"><b>lazy</b><span class="fa">تنبل</span></div>
+          <div class="wcard"><b>rude</b><span class="fa">بی‌ادب</span></div>
+        </div>
+      </div>
+
+      <div class="topic tp-travel">
+        <div class="topic-head"><span class="tp-en">✈️ Travel</span><span class="tp-fa">سفر و گردشگری</span></div>
+        <div class="wcards">
+          <div class="wcard"><b>travel</b><span class="fa">سفر کردن</span></div>
+          <div class="wcard"><b>trip</b><span class="fa">سفر کوتاه</span></div>
+          <div class="wcard"><b>journey</b><span class="fa">سفر طولانی</span></div>
+          <div class="wcard"><b>tour</b><span class="fa">گشت / تور</span></div>
+          <div class="wcard"><b>visit</b><span class="fa">بازدید کردن</span></div>
+          <div class="wcard"><b>tourist</b><span class="fa">گردشگر</span></div>
+          <div class="wcard"><b>museum</b><span class="fa">موزه</span></div>
+          <div class="wcard"><b>palace</b><span class="fa">کاخ</span></div>
+          <div class="wcard"><b>monument</b><span class="fa">بنای یادبود</span></div>
+          <div class="wcard"><b>bridge</b><span class="fa">پل</span></div>
+          <div class="wcard"><b>castle</b><span class="fa">قلعه</span></div>
+          <div class="wcard"><b>ancient</b><span class="fa">باستانی</span></div>
+          <div class="wcard"><b>historic</b><span class="fa">تاریخی</span></div>
+          <div class="wcard"><b>airport</b><span class="fa">فرودگاه</span></div>
+          <div class="wcard"><b>railway station</b><span class="fa">ایستگاه قطار</span></div>
+          <div class="wcard"><b>bus terminal</b><span class="fa">پایانه‌ی اتوبوس</span></div>
+          <div class="wcard"><b>hotel</b><span class="fa">هتل</span></div>
+          <div class="wcard"><b>passport</b><span class="fa">گذرنامه</span></div>
+          <div class="wcard"><b>ticket</b><span class="fa">بلیت</span></div>
+          <div class="wcard"><b>luggage</b><span class="fa">چمدان و وسایل</span></div>
+          <div class="wcard"><b>map</b><span class="fa">نقشه</span></div>
+          <div class="wcard"><b>guide</b><span class="fa">راهنما</span></div>
+          <div class="wcard"><b>beach</b><span class="fa">ساحل</span></div>
+          <div class="wcard"><b>mountain</b><span class="fa">کوه</span></div>
+          <div class="wcard"><b>desert</b><span class="fa">کویر</span></div>
+          <div class="wcard"><b>island</b><span class="fa">جزیره</span></div>
+          <div class="wcard"><b>souvenir</b><span class="fa">سوغات</span></div>
+          <div class="wcard"><b>take photos</b><span class="fa">عکس گرفتن</span></div>
+          <div class="wcard"><b>memorable</b><span class="fa">به‌یادماندنی</span></div>
+        </div>
+      </div>
+
+      <div class="topic tp-festival">
+        <div class="topic-head"><span class="tp-en">🎉 Festivals &amp; Ceremonies</span><span class="tp-fa">جشن‌ها و آیین‌ها</span></div>
+        <div class="wcards">
+          <div class="wcard"><b>festival</b><span class="fa">جشنواره</span></div>
+          <div class="wcard"><b>ceremony</b><span class="fa">آیین / مراسم</span></div>
+          <div class="wcard"><b>celebrate</b><span class="fa">جشن گرفتن</span></div>
+          <div class="wcard"><b>celebration</b><span class="fa">جشن</span></div>
+          <div class="wcard"><b>traditional</b><span class="fa">سنتی</span></div>
+          <div class="wcard"><b>custom</b><span class="fa">رسم و آیین</span></div>
+          <div class="wcard"><b>holiday</b><span class="fa">تعطیلات</span></div>
+          <div class="wcard"><b>anniversary</b><span class="fa">سالگرد</span></div>
+          <div class="wcard"><b>wedding</b><span class="fa">عروسی</span></div>
+          <div class="wcard"><b>New Year</b><span class="fa">سال نو</span></div>
+          <div class="wcard"><b>spring</b><span class="fa">بهار</span></div>
+          <div class="wcard"><b>decorate</b><span class="fa">تزیین کردن</span></div>
+          <div class="wcard"><b>decoration</b><span class="fa">تزیینات</span></div>
+          <div class="wcard"><b>fireworks</b><span class="fa">آتش‌بازی</span></div>
+          <div class="wcard"><b>gift</b><span class="fa">هدیه</span></div>
+          <div class="wcard"><b>candle</b><span class="fa">شمع</span></div>
+          <div class="wcard"><b>guest</b><span class="fa">مهمان</span></div>
+          <div class="wcard"><b>invite</b><span class="fa">دعوت کردن</span></div>
+          <div class="wcard"><b>invitation</b><span class="fa">دعوت‌نامه</span></div>
+          <div class="wcard"><b>costume</b><span class="fa">لباس محلی</span></div>
+          <div class="wcard"><b>sweets</b><span class="fa">شیرینی</span></div>
+          <div class="wcard"><b>reception</b><span class="fa">پذیرایی</span></div>
+          <div class="wcard"><b>hold a ceremony</b><span class="fa">مراسم برگزار کردن</span></div>
+          <div class="wcard"><b>take part in</b><span class="fa">شرکت کردن در</span></div>
+        </div>
+      </div>
+
+      <div class="topic tp-other">
+        <div class="topic-head"><span class="tp-en">🧩 Other lessons</span><span class="tp-fa">موضوع‌های دیگر کتاب</span></div>
+        <div class="mini-topics">
+          <div class="mini">
+            <h4>🏛️ Services</h4>
+            <p>post office / bank / library / pharmacy</p>
+            <p>send / receive / package / stamp</p>
+            <p>customer / appointment / queue</p>
+          </div>
+          <div class="mini">
+            <h4>📺 Media</h4>
+            <p>newspaper / magazine / website</p>
+            <p>news / program / interview</p>
+            <p>advertisement / reporter / message</p>
+          </div>
+          <div class="mini">
+            <h4>🩺 Health</h4>
+            <p>healthy / exercise / medicine</p>
+            <p>headache / stomachache / fever</p>
+            <p>doctor / nurse / dentist / rest</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  English Quest · Learn a little, play a little, improve every day 🌟<br>
+  <span class="credit">Made by Ali Bagherzade</span>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- navigation (sticky menu + landing buttons) ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  function go(id) {
+    var found = false;
+    sections.forEach(function (s) {
+      var on = s.id === id;
+      if (on) found = true;
+      s.classList.toggle('active', on);
+    });
+    if (!found) return;
+    tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.tab === id); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(function (btn) {
+    btn.addEventListener('click', function () { go(btn.dataset.tab); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (el) {
+    el.addEventListener('click', function () { go(el.dataset.go); });
+  });
+
+  /* ---------- warm-up teaser ---------- */
+  var tOpts = Array.prototype.slice.call(document.querySelectorAll('.t-opt'));
+  tOpts.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      var right = btn.dataset.ok === '1';
+      tOpts.forEach(function (b) {
+        b.disabled = true;
+        if (b.dataset.ok === '1') b.classList.add('ok');
+      });
+      if (!right) btn.classList.add('no');
+      $('teaserFb').innerHTML = right
+        ? '✅ درست حدس زدی! «every Friday» نشانه‌ی عادت است، پس <span class="en-inline">visit<span class="hl-s">s</span></span> می‌آید. در درس یاد می‌گیری چرا.'
+        : '❌ نزدیک بود! «every Friday» عادت است، پس <span class="en-inline">visit<span class="hl-s">s</span></span> درست است، نه <span class="en-inline">is visiting</span>. در درس دلیلش را می‌بینی.';
+      $('teaserGo').hidden = false;
+    });
+  });
+
+  /* ---------- practice ---------- */
+  var questions = [
+    { q: "Sara ____ the house with flowers before the festival.",
+      o: ["decorates", "decorate", "is decorating", "decorating"], a: 0,
+      e: "فاعل Sara سوم‌شخص مفرد است، پس decorate + <span class=\"hl-es\">es</span> می‌شود." },
+    { q: "Look! The guests ____ for the ceremony right now.",
+      o: ["wait", "waits", "are waiting", "is waiting"], a: 2,
+      e: "Look! و right now نشانه‌ی حال استمراری‌اند: are + wait<span class=\"hl-ing\">ing</span>." },
+    { q: "Tourists ____ the ancient palace every spring.",
+      o: ["visits", "visit", "are visiting", "visiting"], a: 1,
+      e: "فاعل جمع است و عادت را می‌گوییم، پس فعل بدون <span class=\"hl-s\">s</span> می‌آید." },
+    { q: "My father ____ his luggage at the moment.",
+      o: ["pack", "packs", "is packing", "are packing"], a: 2,
+      e: "at the moment یعنی همین حالا؛ برای father از <span class=\"en-inline\">is</span> + pack<span class=\"hl-ing\">ing</span> استفاده می‌کنیم." },
+    { q: "____ your sister take a trip to the mountains every summer?",
+      o: ["Does", "Do", "Is", "Are"], a: 0,
+      e: "برای پرسش حال ساده با سوم‌شخص مفرد از <span class=\"hl-aux\">Does</span> استفاده می‌کنیم و فعل ساده می‌ماند." },
+    { q: "They ____ watching the fireworks now.",
+      o: ["aren't", "don't", "doesn't", "isn't"], a: 0,
+      e: "فاعل They با are می‌آید؛ منفی آن <span class=\"hl-aux\">aren't</span> است." },
+    { q: "Ali usually ____ photos of the historic bridge.",
+      o: ["take", "takes", "is taking", "taking"], a: 1,
+      e: "usually عادت را نشان می‌دهد؛ برای Ali می‌گوییم take<span class=\"hl-s\">s</span>." },
+    { q: "We ____ a traditional ceremony every New Year.",
+      o: ["holds", "hold", "are holding", "holding"], a: 1,
+      e: "فاعل We است و عادت سالانه را می‌گوییم: <span class=\"en-inline\">We hold</span>." },
+    { q: "The students ____ to the museum now.",
+      o: ["go", "goes", "are going", "is going"], a: 2,
+      e: "now + فاعل جمع: <span class=\"en-inline\">are</span> + go<span class=\"hl-ing\">ing</span>." },
+    { q: "My cousin is very ____ ; he always helps old people.",
+      o: ["lazy", "rude", "kind", "selfish"], a: 2,
+      e: "کسی که همیشه به دیگران کمک می‌کند <span class=\"en-inline\">kind</span> (مهربان) است." }
+  ];
+
+  var pi = 0, ps = 0, pAnswered = false;
+  $('pTotal').textContent = questions.length;
+
+  function renderPractice() {
+    var q = questions[pi];
+    pAnswered = false;
+    $('pScore').textContent = ps;
+    $('pCount').textContent = pi + 1;
+    $('pBar').style.width = (pi / questions.length * 100) + '%';
+    $('practiceArea').innerHTML =
+      '<div class="quiz-q" dir="ltr">' + q.q + '</div><div class="options">' +
+      q.o.map(function (v, i) {
+        return '<button class="opt" type="button" data-i="' + i + '"><span class="key">' +
+          String.fromCharCode(65 + i) + '</span>' + v + '</button>';
+      }).join('') + '</div>';
+    $('pFeedback').innerHTML = '';
+    $('pNext').disabled = true;
+
+    Array.prototype.forEach.call(document.querySelectorAll('#practiceArea .opt'), function (btn) {
+      btn.addEventListener('click', function () {
+        if (pAnswered) return;
+        pAnswered = true;
+        var pick = Number(btn.dataset.i);
+        var opts = document.querySelectorAll('#practiceArea .opt');
+        if (pick === q.a) {
+          ps += 10;
+          btn.classList.add('correct');
+          $('pFeedback').innerHTML = '✅ آفرین! درست بود. ' + q.e;
+        } else {
+          btn.classList.add('wrong');
+          opts[q.a].classList.add('correct');
+          $('pFeedback').innerHTML = '❌ پاسخ درست: <span class="en-inline">' + q.o[q.a] + '</span> — ' + q.e;
+        }
+        $('pScore').textContent = ps;
+        $('pNext').disabled = false;
+      });
+    });
+  }
+
+  $('pNext').addEventListener('click', function () {
+    if (pi < questions.length - 1) {
+      pi++;
+      renderPractice();
+    } else {
+      $('pBar').style.width = '100%';
+      $('practiceArea').innerHTML = '<div class="callout"><h3 style="margin-top:0">پایان تمرین! 🎉</h3>' +
+        'امتیاز تو: <b>' + ps + '</b> از <b>' + (questions.length * 10) + '</b></div>';
+      $('pFeedback').innerHTML = 'برای تمرین دوباره، دکمه‌ی «شروع دوباره» را بزن.';
+      $('pNext').disabled = true;
+    }
+  });
+
+  $('pReset').addEventListener('click', function () {
+    pi = 0; ps = 0;
+    renderPractice();
+  });
+
+  /* ---------- game ---------- */
+  var levels = [
+    {
+      words: ["The", "tourists", "visit", "the", "ancient", "palace", "every", "day"],
+      pool: ["A", "tourist", "visits", "are", "visiting", "modern", "museum", "now", "the", "every"],
+      sentence: "The tourists visit the ancient palace every day.",
+      fa: "گردشگران هر روز از کاخ باستانی بازدید می‌کنند.",
+      cue: "every day",
+      hint: "حال ساده با فاعل جمع؛ فعل <b>visit</b> بدون <span class=\"hl-s\">s</span> می‌آید. با فاعل شروع کن."
+    },
+    {
+      words: ["My", "sister", "is", "decorating", "the", "hall", "now"],
+      pool: ["His", "brother", "father", "am", "are", "decorates", "decorate", "room", "today", "the"],
+      sentence: "My sister is decorating the hall now.",
+      fa: "خواهرم الان در حال تزیین سالن است.",
+      cue: "now",
+      hint: "حال استمراری: بعد از فاعل مفرد <b>is</b> می‌آید و فعل <span class=\"hl-ing\">ing</span> می‌گیرد."
+    },
+    {
+      words: ["Reza", "usually", "takes", "photos", "at", "the", "festival"],
+      pool: ["Ali", "Sara", "often", "take", "taking", "is taking", "gifts", "photos", "in", "on", "ceremony"],
+      sentence: "Reza usually takes photos at the festival.",
+      fa: "رضا معمولاً در جشنواره عکس می‌گیرد.",
+      cue: "usually",
+      hint: "نشانه‌ی عادت است، پس سوم‌شخص با <span class=\"hl-s\">s</span>: take<span class=\"hl-s\">s</span>."
+    },
+    {
+      words: ["We", "are", "celebrating", "the", "New", "Year", "at", "the", "moment"],
+      pool: ["They", "I", "am", "is", "celebrate", "celebrates", "celebrated", "spring", "festival", "in", "on"],
+      sentence: "We are celebrating the New Year at the moment.",
+      fa: "ما در حال حاضر سال نو را جشن می‌گیریم.",
+      cue: "at the moment",
+      hint: "حال استمراری با <b>are</b> + celebrat<span class=\"hl-ing\">ing</span>."
+    },
+    {
+      words: ["Sara", "is", "a", "kind", "and", "friendly", "student"],
+      pool: ["They", "He", "are", "am", "an", "a", "rude", "lazy", "patient", "or", "and", "teacher"],
+      sentence: "Sara is a kind and friendly student.",
+      fa: "سارا دانش‌آموزی مهربان و دوستانه است.",
+      cue: "is + kind",
+      hint: "درباره‌ی شخصیت حرف می‌زنیم: <b>kind</b> و <b>friendly</b> صفت‌اند و با <b>is</b> می‌آیند."
+    },
+    {
+      words: ["They", "hold", "a", "traditional", "ceremony", "every", "spring"],
+      pool: ["He", "She", "holds", "are holding", "holding", "an", "modern", "custom", "in", "on", "spring"],
+      sentence: "They hold a traditional ceremony every spring.",
+      fa: "آن‌ها هر بهار یک مراسم سنتی برگزار می‌کنند.",
+      cue: "every spring",
+      hint: "فاعل جمع + نشانه‌ی عادت، پس حال ساده بدون <span class=\"hl-s\">s</span>."
+    }
+  ];
+
+  var gi = 0, gs = 0, chosen = [], locked = false, gameFinished = false;
+
+  function renderOptions() {
+    var lvl = levels[gi];
+    var bank = $('wordBank');
+    bank.innerHTML = '';
+    if (chosen.length >= lvl.words.length) return;
+    var expected = lvl.words[chosen.length];
+    var wrongPool = lvl.pool.filter(function (w) { return w !== expected; });
+    var wrong = shuffle(Array.from(new Set(wrongPool))).slice(0, 3);
+    shuffle([expected].concat(wrong)).forEach(function (word, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cloud-option';
+      b.textContent = word;
+      b.style.animationDelay = (-i * 0.37) + 's';
+      b.addEventListener('click', function () { pickWord(word, b); });
+      bank.appendChild(b);
+    });
+  }
+
+  function pickWord(word, btn) {
+    if (locked) return;
+    var lvl = levels[gi];
+    var expected = lvl.words[chosen.length];
+    if (word === expected) {
+      chosen.push(word);
+      $('answerLine').textContent = chosen.join(' ');
+      $('graphBuilt').textContent = chosen.join(' ');
+      if (chosen.length === lvl.words.length) {
+        locked = true;
+        gs += 20;
+        $('gScore').textContent = gs;
+        $('wordBank').innerHTML = '';
+        $('gFeedback').innerHTML = '🎉 آفرین! جمله کامل شد. +۲۰ امتیاز' +
+          '<span class="fa" style="margin-top:2px">' + lvl.fa + '</span>';
+        $('gNext').disabled = false;
+      } else {
+        $('gFeedback').innerHTML = '<span class="ok">✔ درست بود!</span> کلمه‌ی بعدی را انتخاب کن.';
+        renderOptions();
+      }
+    } else {
+      btn.classList.add('nope');
+      if (btn.animate) {
+        btn.animate(
+          [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
+           { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],
+          { duration: 250 }
+        );
+      }
+      $('gFeedback').innerHTML = '<span class="no">✘</span> این کلمه هنوز نوبتش نیست. دوباره تلاش کن!';
+      setTimeout(function () { btn.classList.remove('nope'); }, 500);
+    }
+  }
+
+  function renderGame() {
+    if (gameFinished) { gameFinished = false; gi = 0; }
+    locked = false;
+    chosen = [];
+    $('gLevel').textContent = 'مرحله ' + (gi + 1) + ' از ' + levels.length;
+    $('gScore').textContent = gs;
+    $('gPrompt').innerHTML = 'Choose the next word <span style="color:#ff5d8f">→</span>';
+    $('gHint').innerHTML = '<span class="cue-chip">' + levels[gi].cue + '</span>' +
+      '<span class="fa">' + levels[gi].hint + '</span>';
+    $('answerLine').textContent = '';
+    $('graphBuilt').textContent = '—';
+    $('gFeedback').innerHTML = '';
+    $('gNext').disabled = true;
+    renderOptions();
+  }
+
+  $('gUndo').addEventListener('click', function () {
+    if (locked || !chosen.length) return;
+    chosen.pop();
+    $('answerLine').textContent = chosen.join(' ');
+    $('graphBuilt').textContent = chosen.join(' ') || '—';
+    $('gFeedback').innerHTML = 'یک کلمه برگشتیم؛ دوباره انتخاب کن.';
+    renderOptions();
+  });
+
+  $('gClear').addEventListener('click', function () { renderGame(); });
+
+  $('gNext').addEventListener('click', function () {
+    if (gi < levels.length - 1) {
+      gi++;
+      renderGame();
+    } else {
+      $('gPrompt').innerHTML = '🏆 Mission complete!';
+      $('gHint').innerHTML = '';
+      $('wordBank').innerHTML = '';
+      $('graphBuilt').textContent = '';
+      $('answerLine').innerHTML = '<span class="fa">امتیاز نهایی: <b>' + gs + '</b> از <b>' +
+        (levels.length * 20) + '</b></span>';
+      $('gFeedback').innerHTML = 'تبریک! با جمله‌های شخصیت، سفر و جشن‌ها تفاوت حال ساده و حال استمراری را تمرین کردی.';
+      $('gNext').disabled = true;
+      gameFinished = true;
+    }
+  });
+
+  renderPractice();
+  renderGame();
+})();
+</script>
+</body>
+</html>

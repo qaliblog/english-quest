@@ -1,0 +1,10 @@
+# Local tooling / editor files
+.freebuff/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Build output of the deployment workflow
+_site/
+node_modules/
